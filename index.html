@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Навыки идеального Пит босса</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Шрифт чистый Open Sans под корпоративный UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fb;
+      --bg-soft-alt: #ffffff;
+      --border-soft: #e0e6f0;
+      --accent: #0054a6;       /* мягкий синий, близкий к корпоративному Ipsos */
+      --accent-soft: #e5f0ff;
+      --accent-red: #ff4b4b;
+      --accent-green: #18a558;
+      --accent-yellow: #ffc857;
+      --text-main: #222222;
+      --text-muted: #5f6b7a;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-soft: 0 8px 24px rgba(4, 43, 88, 0.06);
+      --font-main: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --transition-fast: 0.18s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto 40px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #003b76;
+    }
+
+    /* Шапка */
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+
+    .logo-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin: 0 0 4px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .pill-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    /* Оглавление */
+
+    .toc {
+      position: sticky;
+      top: 8px;
+      z-index: 5;
+      margin: 0 0 20px;
+      padding: 10px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-soft-alt);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+
+    .toc-list a {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    /* Заголовки секций */
+
+    h2 {
+      font-size: 20px;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #1f2933;
+    }
+
+    .race-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .phase-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    /* Карточки разделов */
+
+    .section-card {
+      background: var(--bg-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 14px;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    .label-main {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Вложенный чек-лист (под "Ноутбук включён") */
+
+    .sub-checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sub-checklist li {
+      display: flex;
+      gap: 6px;
+      padding: 2px 0;
+      align-items: flex-start;
+    }
+
+    .sub-checklist li::before {
+      content: "–";
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    /* Подсказки и плейсхолдеры изображений */
+
+    .hint-box {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px dashed var(--accent);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .hint-box span.icon {
+      font-size: 15px;
+      margin-top: 1px;
+    }
+
+    .image-placeholder {
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1px dashed #d0d7e6;
+      background: #ffffff;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Таблица команд */
+
+    .teams-table-wrapper {
+      margin-top: 6px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #f0f0f0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 600;
+      background: #f9fafb;
+      color: #374151;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .flag-icon {
+      width: 16px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .flag-red { background: #ff4b4b; }
+    .flag-green { background: #18a558; }
+    .flag-yellow { background: #ffc857; }
+    .flag-blue { background: #2f80ed; }
+    .flag-turquoise { background: #1abc9c; }
+    .flag-lime { background: #7ed957; }
+    .flag-brown { background: #8d5524; }
+    .flag-black { background: #111111; }
+
+    .color-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Наверх */
+
+    .back-to-top {
+      margin: 4px 0 10px;
+      text-align: right;
+    }
+
+    .back-to-top a {
+      font-size: 11px;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid transparent;
+    }
+
+    .back-to-top a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 14px;
+        font-size: 15px;
+      }
+      header {
+        align-items: flex-start;
+      }
+      header h1 {
+        font-size: 22px;
+      }
+      .toc-list {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <!-- ШАПКА -->
+  <header>
+    <div class="logo-badge">🏁</div>
+    <div>
+      <h1>Действия идеального Пит босса</h1>
+      <p>Интерактивный чек-лист для проведения гоночной сессии: до старта, во время заездов и при подведении итогов.</p>
+      <div class="pill-row">
+        <div class="pill">План → Старт → Финиш</div>
+        <div class="pill">Каждый знает, что делать</div>
+        <div class="pill">Слаженность важнее скорости</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОГЛАВЛЕНИЕ -->
+  <nav class="toc" aria-label="Оглавление">
+    <div class="toc-title">🔎 Быстрый переход по разделам:</div>
+    <ul class="toc-list">
+      <li><a href="#pre-session">1. До начала сессии</a></li>
+      <li><a href="#teams">2. Команды и позиции</a></li>
+      <li><a href="#free-race">3. FREE RACE</a></li>
+      <li><a href="#qualifying">4. QUALIFYING</a></li>
+      <li><a href="#main-race">5. Основная гонка</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. ДО НАЧАЛА СЕССИИ -->
+  <h2 id="pre-session"><span class="race-icon">1</span> До начала сессии</h2>
+
+  <div class="section-card">
+    <h3>📦 Материалы на столе</h3>
+    <p class="subtitle">Проверь, что у каждой команды есть всё для старта.</p>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" />
+        <div>
+          <span class="label-main">Красный и зелёный флаги на столе.</span>
+          <div class="note">
+            <span class="flag-icon flag-red"></span> сложные задания,
+            <span class="flag-icon flag-green"></span> простые задания.
+          </div>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Распечатана инструкция <b>Brief Basics</b>.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Есть бумажная анкета для основного заезда.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">QR-коды для опроса разложены и сканируются камерой.</span></div>
+      </li>
+
+       <li>
+        <input type="checkbox" />
+        <div>
+          <span class="label-main">Ноутбук команды включён и готов:</span>
+          <ul class="sub-checklist">
+            <li>Открыт опрос АКРОНИМ в Google Chrome:
+              <a href="https://opros.survstat.ru/?p=SZ2500112400209ce&mode=1" target="_blank">
+                ссылка на опрос (новая вкладка)
+              </a>.
+            </li>
+            <li>Заполнены первые два экрана опроса: <b>ЭТАП</b> и <b>КОМАНДА</b>, окно с информацией оставлено открытым.</li>
+            <li>Открыт СИНТЕЗ под тестовым аккаунтом в отдельной вкладке.
+                  <a href="https://sintez.ipsos-russia.ru" target="_blank">
+                ссылка на СИНТЕЗ (новая вкладка)
+              </a>.
+	    </li>
+	  <li>На рабочем столе сохранены анкета в Word и готовый опрос (json файл).</li>
+          </ul>
+        </div>
+      </li>
+
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Пустой бланк результатов распечатан.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Личный ноутбук Пит босса (если используется) подготовлен.</span></div>
+      </li>
+    </ul>
+    </div>
+   
+  <div class="back-to-top"><a href="#top">↑ Наверх к оглавлению</a></div>
+
+  <!-- 2. РАСПОЛОЖЕНИЕ КОМАНД -->
+  <h2 id="teams"><span class="race-icon">2</span> Во время сессии: команды и позиции</h2>
+
+  <div class="section-card">
+    <h3>🪑 Где сидят Пит боссы и команды</h3>
+    <p class="subtitle">Пит босс — часть своей команды: сидит за столом, управляет процессом, но не делает задания за участников.</p>
+
+    <div class="teams-table-wrapper">
+      <table>
+        <thead>
+        <tr>
+          <th>#</th>
+          <th>Пит босс</th>
+          <th>Команда</th>
+          <th>Цвет стола</th>
+          <th>Тема</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>1</td><td>Лиза</td><td>Porsche</td>
+          <td><span class="flag-icon flag-red"></span> красный</td><td>Morning</td>
+        </tr>
+        <tr>
+          <td>2</td><td>Кирилл</td><td>Lamborghini</td>
+          <td><span class="flag-icon flag-yellow"></span> жёлтый</td><td>Holiday</td>
+        </tr>
+        <tr>
+          <td>3</td><td>Армина</td><td>Williams</td>
+          <td><span class="flag-icon flag-blue"></span> синий</td><td>Food</td>
+        </tr>
+        <tr>
+          <td>4</td><td>Маруся</td><td>Lotus</td>
+          <td><span class="flag-icon flag-turquoise"></span> бирюзовый</td><td>Morning</td>
+        </tr>
+        <tr>
+          <td>5</td><td>Настя М</td><td>Aston Martin</td>
+          <td><span class="flag-icon flag-lime"></span> салатовый</td><td>Holiday</td>
+        </tr>
+        <tr>
+          <td>6</td><td>Арина</td><td>McLaren</td>
+          <td><span class="flag-icon flag-brown"></span> коричневый</td><td>Food</td>
+        </tr>
+        <tr>
+          <td>7</td><td>Ляйсан</td><td>Alfa Romeo</td>
+          <td><span class="flag-icon flag-black"></span> чёрный</td><td>Morning</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span><strong>Схема зала (рекомендация):</strong></span>
+      <span><span class="color-dot" style="background:#ff4b4b;"></span>Porsche</span>
+      <span><span class="color-dot" style="background:#ffc857;"></span>Lamborghini</span>
+      <span><span class="color-dot" style="background:#2f80ed;"></span>Williams</span>
+      <span><span class="color-dot" style="background:#1abc9c;"></span>Lotus</span>
+      <span><span class="color-dot" style="background:#7ed957;"></span>Aston Martin</span>
+      <span><span class="color-dot" style="background:#8d5524;"></span>McLaren</span>
+      <span><span class="color-dot" style="background:#111111;"></span>Alfa Romeo</span>
+    </div>
+
+        </div>
+  <div class="back-to-top"><a href="#top">↑ Наверх к оглавлению</a></div>
+
+  <!-- 3. FREE RACE -->
+  <h2 id="free-race"><span class="race-icon">3</span> FREE RACE (Свободный заезд)</h2>
+
+  <div class="section-card">
+    <div class="phase-label">🏎️ Задать темп и зафиксировать результат</div>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Команда сидит или стоит так, чтобы всем был виден экран с опросом.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Работа с ноутбуком начинается только по сигналу старта.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Пит босс поддерживает команду, следит за временем и правилами.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">После заезда результат занесён в бумажный бланк.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div>
+          <span class="label-main">Результат озвучен и внесён в интерактивную доску.</span>
+          <div class="note">
+            <a href="https://scm1ok-source.github.io/race/" target="_blank">Открыть интерактивную доску</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    </div>
+
+  <div class="back-to-top"><a href="#top">↑ Наверх к оглавлению</a></div>
+
+  <!-- 4. QUALIFYING -->
+  <h2 id="qualifying"><span class="race-icon">4</span> QUALIFYING (Квалификация)</h2>
+
+  <div class="section-card">
+    <div class="phase-label">🚦 Чёткие сигналы и точный учёт</div>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" />
+        <div>
+          <span class="label-main">Объяснены правила капитану:</span>
+          <div class="note">зелёный флаг — «простое задание», красный — «сложное».</div>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">После каждого раунда результат (1/0) заносится в бланк.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Подсчитана сумма баллов за все раунды.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Результат озвучен и внесён в интерактивную доску.</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="back-to-top"><a href="#top">↑ Наверх к оглавлению</a></div>
+
+  <!-- 5. MAIN RACE -->
+  <h2 id="main-race"><span class="race-icon">5</span> RACE: Основная гонка</h2>
+
+  <div class="section-card">
+    <div class="phase-label">📋 Пит босс направляет команду к финишу</div>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Материалы Brief Basics распределены между участниками во время объяснения задания.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Капитану показано, где открыта анкета и СИНТЕЗ.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Пит босс помогает советами, но не делает анкету за команду.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div>
+          <span class="label-main">Если осталось около 2 минут и анкета не готова — помоги импортировать JSON:</span>
+          <div class="note">В режиме конструктора: File → Import → Desktop → выбрать *.json → Open → Submit → Save.</div>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Проверена ссылка на анкету: открывается, есть все вопросы.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Подсчитаны баллы команды и занесены в бланк.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Результат озвучен и внесён в интерактивную доску.</span></div>
+      </li>
+      <li>
+        <input type="checkbox" />
+        <div><span class="label-main">Команда поздравлена, зафиксирован момент успеха.</span></div>
+      </li>
+    </ul>
+
+  
+  </div>
+
+  <div class="back-to-top"><a href="#top">↑ Наверх к оглавлению</a></div>
+
+  <div class="footer">
+    Пит босс обеспечивает темп, ясность и точный учёт результатов гонки.
+  </div>
+
+</div>
+</body>
+</html>
